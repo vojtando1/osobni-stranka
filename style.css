@@ -1,33 +1,282 @@
-@media (min-width: 40em) {
-  /* TODO */
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #172f36;
+  background: #f3f6f7;
+  --page: #f3f6f7;
+  --surface: #fff;
+  --text: #172f36;
+  --muted: #40545c;
+  --accent: #00645f;
+  --header: #143f3c;
+  --border: #7e9295;
+  --focus: #8a3500;
 }
 
-@media (min-width: 60em) {
-  /* TODO */
+* {
+  box-sizing: border-box;
 }
 
-@media (min-width: 80em) {
-  /* TODO */
+body {
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  background: var(--page);
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 0.08rem;
+  text-underline-offset: 0.18rem;
+}
+
+a:focus-visible {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.2rem;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 0.12rem solid var(--border);
+  border-radius: 0.4rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  padding: 2.5rem 1rem 1.5rem;
+  color: #fff;
+  background: var(--header);
+  text-align: center;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 8vw, 4rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.site-header > p {
+  margin: 0.9rem auto 1.5rem;
+  max-width: 42rem;
+  color: #e5f1ef;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  color: #fff;
+  border-radius: 0.35rem;
+}
+
+.site-header nav a:focus-visible {
+  outline-color: #fff;
+}
+
+main {
+  width: min(70rem, calc(100% - 2rem));
+  margin: 1rem auto 2.5rem;
+}
+
+section {
+  padding-block: 1.5rem;
+  scroll-margin-block: 1rem;
+}
+
+h2 {
+  margin-block: 0 1rem;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+h3 {
+  margin-block: 0 0.5rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+p {
+  margin-block: 0 1rem;
+}
+
+.card {
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 0.08rem solid var(--border);
+  border-radius: 0.85rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block-end: 1rem;
+  border-radius: 0.5rem;
+}
+
+blockquote {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--page);
+  border-inline-start: 0.3rem solid var(--accent);
+}
+
+blockquote p {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+blockquote footer {
+  margin-block-start: 0.4rem;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+caption {
+  margin-block-end: 0.65rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.7rem;
+  border: 0.08rem solid var(--border);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+thead th {
+  color: var(--text);
+  background: var(--page);
+}
+
+address {
+  font-style: normal;
+}
+
+main > section:last-child {
+  margin-block-start: 1rem;
+}
+
+body > footer {
+  padding: 1.5rem 1rem;
+  color: #fff;
+  background: var(--header);
+  text-align: center;
+}
+
+body > footer p {
+  margin: 0;
+}
+
+@media (min-width: 48em) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* TODO */
+    color-scheme: dark;
+    color: #edf5f2;
+    background: #111d22;
+    --page: #111d22;
+    --surface: #1b2c33;
+    --text: #edf5f2;
+    --muted: #c4d2d0;
+    --accent: #83d8ca;
+    --header: #0c171b;
+    --border: #70878b;
+    --focus: #ffbf78;
+  }
+
+  .site-header > p {
+    color: #d3e5e1;
   }
 }
 
 @media (prefers-contrast: more) {
-  /* TODO */
+  :root {
+    --border: currentColor;
+  }
+
+  a {
+    text-decoration-thickness: 0.14rem;
+  }
+
+  .card {
+    border-width: 0.14rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* TODO */
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  /* TODO */
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (forced-colors: active) {
-  /* TODO */
+  a {
+    color: LinkText;
+  }
+
+  .card,
+  table,
+  th,
+  td,
+  blockquote {
+    border-color: CanvasText;
+  }
+
+  a:focus-visible {
+    outline-color: Highlight;
+  }
 }
