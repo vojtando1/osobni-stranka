@@ -1,21 +1,28 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   font-family: system-ui, sans-serif;
   line-height: 1.65;
-  color: #342d26;
-  background: #c4b59d;
+  color: var(--ink);
+  background: var(--lake);
   --lake: #c4b59d;
   --paper: #e5dac7;
   --ink: #342d26;
   --muted: #5d5145;
+  --link: #263d2e;
   --brown: #76513b;
   --green: #263d2e;
   --line: #a89982;
   --focus: #8b4b30;
+  --card-fill: rgb(229 218 199 / 92%);
+  --card-solid: #e5dac7;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -27,7 +34,7 @@ body {
 }
 
 a {
-  color: var(--green);
+  color: var(--link);
   font-weight: 700;
   text-decoration-thickness: 0.1rem;
   text-underline-offset: 0.2rem;
@@ -83,7 +90,7 @@ a:focus-visible {
 
 .site-header nav ul {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.5rem 1.25rem;
   margin: 0;
   padding: 0;
@@ -98,6 +105,7 @@ a:focus-visible {
   border-block-end: 0.12rem solid transparent;
   font-size: 0.95rem;
   text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease;
 }
 
 .site-header nav a:hover {
@@ -146,7 +154,9 @@ p {
 .card {
   min-width: 0;
   padding: 1.35rem;
-  background: var(--paper);
+  background: var(--card-fill);
+  -webkit-backdrop-filter: blur(0.35rem);
+  backdrop-filter: blur(0.35rem);
   border: 0.08rem solid var(--line);
   border-radius: 0.3rem;
 }
@@ -214,8 +224,15 @@ blockquote footer {
 
 .project-card {
   padding: 0.8rem;
+  color: var(--ink);
   border: 0;
   box-shadow: 0 0.25rem 0.75rem rgb(35 56 43 / 12%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-0.15rem);
+  box-shadow: 0 0.45rem 1rem rgb(35 56 43 / 18%);
 }
 
 .project-card img {
@@ -312,17 +329,145 @@ body > footer p {
   margin: 0;
 }
 
+@media (min-width: 36em) {
+  .site-header {
+    padding-inline: max(1.5rem, calc((100% - 44rem) / 2));
+  }
+
+  .site-header nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  main {
+    width: min(44rem, calc(100% - 3rem));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 52em) {
+  .site-header {
+    padding-inline: max(2rem, calc((100% - 56rem) / 2));
+  }
+
+  main {
+    width: min(52rem, calc(100% - 4rem));
+    margin-block-start: 2.5rem;
+  }
+
+  .card,
+  #projekty {
+    padding: 1.75rem;
+  }
+}
+
+@media (min-width: 72em) {
+  .site-header {
+    padding-inline: max(2rem, calc((100% - 64rem) / 2));
+  }
+
+  main {
+    width: min(58rem, calc(100% - 4rem));
+    gap: 1.75rem;
+  }
+
+  h2 {
+    font-size: 2.75rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --lake: #171d19;
+    --paper: #28312a;
+    --ink: #f3eadb;
+    --muted: #d3c7b5;
+    --link: #c2e0c3;
+    --brown: #5c4033;
+    --green: #294733;
+    --line: #718071;
+    --focus: #ffd18b;
+    --card-fill: rgb(40 49 42 / 92%);
+    --card-solid: #28312a;
+  }
+}
+
 @media (prefers-contrast: more) {
   :root {
-    --line: currentColor;
+    --lake: #fff;
+    --paper: #fff;
+    --ink: #000;
+    --muted: #000;
+    --link: #00008b;
+    --brown: #000;
+    --green: #000;
+    --line: #000;
+    --focus: #000;
+    --card-fill: #fff;
+    --card-solid: #fff;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background-image: none !important;
   }
 
   a {
+    text-decoration: underline;
     text-decoration-thickness: 0.14rem;
   }
 
+  .card,
+  #projekty,
+  #dovednosti,
+  #kontakt,
+  table,
+  th,
+  td,
+  blockquote {
+    border: 0.15rem solid #000;
+    box-shadow: none;
+  }
+
+  .project-card {
+    border-width: 0.15rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --lake: #000;
+    --paper: #000;
+    --ink: #fff;
+    --muted: #fff;
+    --link: #ff0;
+    --brown: #000;
+    --green: #000;
+    --line: #fff;
+    --focus: #ff0;
+    --card-fill: #000;
+    --card-solid: #000;
+  }
+
+  .card,
+  #projekty,
+  #dovednosti,
+  #kontakt,
+  table,
+  th,
+  td,
+  blockquote {
+    border-color: #fff;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
   .card {
-    border-width: 0.14rem;
+    background-color: var(--card-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -331,26 +476,70 @@ body > footer p {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
 }
 
 @media (forced-colors: active) {
+  body {
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .site-header,
+  body > footer {
+    color: Canvas;
+    background: CanvasText;
+  }
+
+  .site-header > p {
+    color: Canvas;
+  }
+
+  .site-header nav a,
   a {
     color: LinkText;
   }
 
+  .site-header nav a {
+    color: Canvas;
+  }
+
   .card,
+  #projekty,
+  #dovednosti,
+  #kontakt,
   table,
   th,
   td,
   blockquote {
-    border-color: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
   }
 
-  a:focus-visible {
+  .project-card,
+  #projekty > h2,
+  #projekty > h2::before,
+  #dovednosti > h2::before,
+  #kontakt > h2::before {
+    color: CanvasText;
+  }
+
+  .project-card img {
+    border: 1px solid CanvasText;
+  }
+
+  thead th {
+    color: Canvas;
+    background: CanvasText;
+  }
+
+  a:focus-visible,
+  .site-header nav a:focus-visible {
     outline-color: Highlight;
   }
 }
