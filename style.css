@@ -228,6 +228,7 @@ blockquote footer {
   display: block;
   width: 100%;
   max-width: 22rem;
+  height: auto;
   margin-block-end: 1rem;
   background: var(--lake);
 }
