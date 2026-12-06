@@ -237,7 +237,7 @@ blockquote footer {
 
 #dovednosti {
   background: var(--green);
-  color: var(--paper);
+  color: #fffdf7;
 }
 
 #dovednosti > h2::before { color: #d7cbb7; content: "03 /"; }
@@ -252,7 +252,7 @@ table {
 
 caption {
   margin-block-end: 0.65rem;
-  color: var(--paper);
+  color: #fffdf7;
   font-weight: 600;
   text-align: left;
 }
