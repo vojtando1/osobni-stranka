@@ -29,7 +29,6 @@ zvětšení při výchozí šířce 1280 CSS px.
 | Popisek tabulky byl pouze zástupný text | Kontrola přístupného názvu tabulky | `a1ced29` – doplněn popisný popisek | 1.3.1 |
 | Text motta měl kontrast 3,83:1 | Výpočet kontrastu textu a pozadí | `710e9f2` – odstín `--muted` změněn; motto nyní 5,01:1 | 1.4.3 |
 | Nadpis a popisek dovedností měly v tmavém režimu kontrast 1,31:1 | Emulace tmavého barevného schématu a výpočet kontrastu | `73de97f` – text v sekci přepnut na světlou barvu; nyní 10,10:1 | 1.4.3 |
-| Text odkazu na repozitář byl jen technický název projektu | Kontrola účelu odkazů | `2209ed7` – odkaz nyní popisuje zdrojový kód hry v Javě | 2.4.4 |
 
 ## Emulace media rules
 
@@ -86,7 +85,7 @@ A a AA. Kritérium 4.1.1 Parsing bylo ve WCAG 2.2 odstraněno.
 | 2.4.1 | Bypass Blocks | A | Splněno | Odkaz „Přejít na obsah“ přeskočí opakovanou navigaci. |
 | 2.4.2 | Page Titled | A | Splněno | Dokument má výstižný český titulek. |
 | 2.4.3 | Focus Order | A | Splněno | Pořadí fokusu odpovídá pořadí odkazů a obsahu v DOM. |
-| 2.4.4 | Link Purpose (In Context) | A | Splněno | Odkaz na repozitář je pojmenovaný „Zdrojový kód hry První hra v Javě“; ostatní odkazy mají také srozumitelný účel. |
+| 2.4.4 | Link Purpose (In Context) | A | Splněno | Odkaz obsahuje název repozitáře a okolní text „Odkaz na github projekt“ určuje jeho účel; kontakt má popisný text. |
 | 2.4.5 | Multiple Ways | AA | Nevztahuje se | Web obsahuje jedinou stránku; více cest k nalezení stránky není třeba. |
 | 2.4.6 | Headings and Labels | AA | Splněno | Stránka má jeden hlavní nadpis a popisné nadpisy sekcí i projektů. |
 | 2.4.7 | Focus Visible | AA | Splněno | Odkazy mají při klávesnicovém fokusu viditelný obrys. |
