@@ -37,7 +37,7 @@ zvětšení při výchozí šířce 1280 CSS px.
 | `prefers-color-scheme: dark` | Tmavá paleta, text zůstává čitelný; měřené dvojice text/pozadí mají nejméně 8,28:1 | V pořádku |
 | `prefers-contrast: more` | Světlá i tmavá varianta používá černobílou paletu a výrazné okraje | V pořádku |
 | `prefers-reduced-motion: reduce` | Přechody mají nulovou dobu, plynulé rolování je vypnuto | V pořádku |
-| `prefers-reduced-transparency: reduce` | CSS nahrazuje průhlednost karet plnou barvou a vypíná rozostření; emulátor toto nastavení neumí zapnout | Pravidlo v CSS ověřeno, vykreslení v emulaci nepotvrzeno |
+| `prefers-reduced-transparency: reduce` | Emulace nastaví neprůhledné pozadí karet a vypne rozostření | V pořádku |
 | `forced-colors: active` | Pozadí, text, odkazy, tabulka a fokus používají systémové barvy | V pořádku |
 | Tmavý režim + vyšší kontrast | Černé pozadí a světlý text; zachována čitelnost obsahu i tabulky | V pořádku |
 | Tmavý režim + omezený pohyb | Tmavá paleta zůstává a přechody jsou vypnuté | V pořádku |
