@@ -1,26 +1,38 @@
 # Osobní stránka
 
-Základní kostra osobní webové stránky v HTML a CSS.
+Jednostránkové portfolio Vojtěcha Uhlíka vytvořené v HTML a CSS. Představuje
+autora, jeho projekty, dovednosti a kontakt. Rozvržení je responzivní a styly
+respektují systémová nastavení barev, kontrastu, pohybu, průhlednosti a
+vynucených barev.
 
-## Spuštění
+## Odkazy
 
-Otevřete soubor `index.html` v prohlížeči.
+- **Nasazená stránka:** https://vojtando1.github.io/osobni-stranka/
+- **Veřejný repozitář:** https://github.com/Vojtando1/osobni-stranka
 
-## Úpravy
+## Spuštění lokálně
 
-V `index.html` nahraďte texty `TODO` vlastními informacemi. Vzhled stránky
-upravujte v `style.css`. Pokyny k přístupnosti a její vyhodnocení jsou v
-`ACCESSIBILITY.md`.
+Stránka nevyžaduje instalaci závislostí ani sestavení. Klonujte repozitář a
+otevřete `index.html` v prohlížeči:
+
+```sh
+git clone https://github.com/Vojtando1/osobni-stranka.git
+cd osobni-stranka
+```
+
+Hlavní obsah je v `index.html`, styly v `style.css` a ilustrace ve složce
+`img/`. Výsledky kontroly přístupnosti jsou popsány v `ACCESSIBILITY.md`.
 
 ## Media rules
 
-| Pravidlo | Co se mění a proč |
-| --- | --- |
-| Šířka okna | Tři zlomové body upravují šířku obsahu a navigaci skládají pod sebe na úzkých displejích, aby stránka zůstala čitelná bez vodorovného posuvníku. |
-| Tmavý režim | `prefers-color-scheme` přepíná barevné proměnné a `color-scheme`, takže obsah i systémové ovládací prvky odpovídají tmavému prostředí. |
-| Vyšší kontrast | `prefers-contrast` používá černobílou paletu, výrazné okraje a podtržené odkazy bez obrázků a přechodů v pozadí. |
-| Omezený pohyb | `prefers-reduced-motion` vypne plynulé rolování, přechody a pohyb karet, aby stránka respektovala nastavení uživatele. |
-| Omezená průhlednost | `prefers-reduced-transparency` odstraní průhlednost a rozostření karet a nahradí je plnou barvou. |
-| Vynucené barvy | `forced-colors` přepne karty, okraje, odkazy a fokus na systémové barvy, aby zůstaly viditelné ve vysokém kontrastu. |
+| Pravidlo | Co se mění | Ověření v DevTools |
+| --- | --- | --- |
+| Šířka viewportu: `36em`, `52em`, `72em` | Navigace se na širší obrazovce řadí do řádku; šířka obsahu, mezery a velikost nadpisu se přizpůsobují dostupnému prostoru. | V režimu Responsive měňte šířku přes jednotlivé breakpointy a ověřte, že obsah nepřetéká vodorovně. |
+| `prefers-color-scheme: dark` | Přepne barevné proměnné a `color-scheme` do tmavé palety. | V panelu Rendering emulujte `prefers-color-scheme: dark`. |
+| `prefers-contrast: more` | Použije kontrastní paletu, výrazné okraje a podtržení odkazů; kombinace s tmavým režimem má vlastní černobílé schéma. | V panelu Rendering emulujte `prefers-contrast: more`, případně také tmavé barevné schéma. |
+| `prefers-reduced-motion: reduce` | Vypne plynulé rolování a přechody. | V panelu Rendering emulujte `prefers-reduced-motion: reduce`. |
+| `prefers-reduced-transparency: reduce` | Karty dostanou neprůhledné pozadí a vypne se rozostření. | V panelu Rendering emulujte `prefers-reduced-transparency: reduce`. |
+| `forced-colors: active` | Použije systémové barvy pro pozadí, text, odkazy, okraje a fokus. | V panelu Rendering emulujte `forced-colors: active`. |
 
-Kombinace tmavého režimu a vyššího kontrastu má samostatné černobílé schéma.
+Volby emulace jsou dostupné v Chromium DevTools v **More tools → Rendering**;
+breakpointy ověřte změnou šířky v režimu Responsive.
