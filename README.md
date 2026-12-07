@@ -8,17 +8,11 @@ průhlednosti a vynucených barev.
 ## Odkazy
 
 - **Moje nasazená stránka:** https://vojtando1.github.io/osobni-stranka/
-- **Můj veřejný repozitář:** https://github.com/Vojtando1/osobni-stranka
 
 ## Spuštění lokálně
 
 Pro spuštění nepotřebuji instalovat závislosti ani stránku sestavovat.
-Repozitář si naklonuji a `index.html` otevřu v prohlížeči:
-
-```sh
-git clone https://github.com/Vojtando1/osobni-stranka.git
-cd osobni-stranka
-```
+Soubor `index.html` otevřu v prohlížeči.
 
 Hlavní obsah jsem vytvořil v `index.html`, styly jsem připravil v `style.css`
 a ilustrace jsem uložil do složky `img/`. Výsledky kontroly přístupnosti jsem
