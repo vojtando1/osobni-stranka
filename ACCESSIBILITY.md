@@ -3,7 +3,7 @@
 Posouzení se týká této jednostránkové osobní prezentace. Kritéria níže jsem
 zkontroloval podle HTML/CSS a v integrovaném prohlížeči. Nejde o nezávislou
 certifikaci: v tomto prostředí nebylo možné spustit Lighthouse, rozšíření WAVE,
-čtečku NVDA/VoiceOver ani úspěšně dokončit požadavek na W3C Nu Validator.
+čtečku NVDA/VoiceOver ani získat strojově čitelný výsledek W3C Nu Validatoru.
 
 ## Výsledky kontrol
 
@@ -11,7 +11,7 @@ certifikaci: v tomto prostředí nebylo možné spustit Lighthouse, rozšířen�
 | --- | --- | --- |
 | Lighthouse (Accessibility) | Nespouštěno: nástroj není k dispozici | Nespouštěno |
 | WAVE (Errors a Contrast Errors) | Nespouštěno: rozšíření není k dispozici | Nespouštěno |
-| W3C Nu Validator | Bez výsledku: požadavek z tohoto neinteraktivního prostředí selhal | Bez výsledku |
+| W3C Nu Validator | Bez výsledku: požadavek vrátil HTML místo výsledku JSON | Bez výsledku |
 | Klávesnice | Tab prochází přeskočovací odkaz, navigaci a odkazy v obsahu; fokus je viditelný | Stejný průchod po opravách, bez pasti fokusu |
 | Reflow a textové rozestupy | Při šířce 320 CSS px bez vodorovného přetékání | Po aplikaci rozestupů WCAG bez přetékání a ořezu |
 
@@ -27,7 +27,8 @@ zvětšení při výchozí šířce 1280 CSS px.
 | Barva odkazů měla nedostatečný kontrast vůči světlému pozadí | Kontrola barev v historii CSS | `24bf46f` – tmavší barva odkazu | 1.4.3 |
 | Dva projektové články obsahovaly prázdné nadpisy a popisy | Kontrola osnovy nadpisů a obsahu HTML | `66f79e5` – prázdné články nahradil skutečný obsah | 2.4.6 |
 | Popisek tabulky byl pouze zástupný text | Kontrola přístupného názvu tabulky | `a1ced29` – doplněn popisný popisek | 1.3.1 |
-| Text motta měl kontrast 3,83:1; v tmavém režimu byl text sekce dovedností tmavý na tmavém pozadí | Výpočet kontrastu a emulace barevných schémat v prohlížeči | `bbbe86b` – ztmavený tlumený text a světlý text dovedností; motto nyní 5,01:1 | 1.4.3 |
+| Text motta měl kontrast 3,83:1 | Výpočet kontrastu textu a pozadí | `710e9f2` – odstín `--muted` změněn; motto nyní 5,01:1 | 1.4.3 |
+| Nadpis a popisek dovedností měly v tmavém režimu kontrast 1,31:1 | Emulace tmavého barevného schématu a výpočet kontrastu | `73de97f` – text v sekci přepnut na světlou barvu; nyní 10,10:1 | 1.4.3 |
 
 ## Emulace media rules
 
@@ -36,7 +37,7 @@ zvětšení při výchozí šířce 1280 CSS px.
 | `prefers-color-scheme: dark` | Tmavá paleta, text zůstává čitelný; měřené dvojice text/pozadí mají nejméně 8,28:1 | V pořádku |
 | `prefers-contrast: more` | Světlá i tmavá varianta používá černobílou paletu a výrazné okraje | V pořádku |
 | `prefers-reduced-motion: reduce` | Přechody mají nulovou dobu, plynulé rolování je vypnuto | V pořádku |
-| `prefers-reduced-transparency: reduce` | CSS nahrazuje průhlednost karet plnou barvou a vypíná rozostření; emulátor toto nastavení neumí zapnout | Pravidlo v CSS ověřeno, vykreslení v emulaci nepotvrzeno |
+| `prefers-reduced-transparency: reduce` | Emulace nastaví neprůhledné pozadí karet a vypne rozostření | V pořádku |
 | `forced-colors: active` | Pozadí, text, odkazy, tabulka a fokus používají systémové barvy | V pořádku |
 | Tmavý režim + vyšší kontrast | Černé pozadí a světlý text; zachována čitelnost obsahu i tabulky | V pořádku |
 | Tmavý režim + omezený pohyb | Tmavá paleta zůstává a přechody jsou vypnuté | V pořádku |
@@ -67,7 +68,7 @@ A a AA. Kritérium 4.1.1 Parsing bylo ve WCAG 2.2 odstraněno.
 | 1.4.4 | Resize Text | AA | Splněno | Při simulaci CSS zoom 200% a 400% se obsah nepřelévá vodorovně; skutečné zvětšení v prohlížeči nebylo samostatně ověřeno. |
 | 1.4.5 | Images of Text | AA | Splněno | Nadpisy a text jsou skutečný HTML text; obrázky projektů nenahrazují textová sdělení. |
 | 1.4.10 | Reflow | AA | Splněno | Při šířce 320 CSS px není vodorovný posuvník ani ztráta obsahu. |
-| 1.4.11 | Non-text Contrast | AA | Splněno | Fokus má výrazný obrys; záhlaví tabulky a její buňky mají zřetelné ohraničení. |
+| 1.4.11 | Non-text Contrast | AA | Splněno | Obrys `:focus-visible` kontrastuje vůči okolnímu pozadí nejméně 3:1 (ve světlém režimu 3,32:1); jiné netextové ovladače stránka nemá. |
 | 1.4.12 | Text Spacing | AA | Splněno | Po aplikaci požadovaného řádkování, rozestupů písmen/slov a odstavců se obsah neořezává. |
 | 1.4.13 | Content on Hover or Focus | AA | Nevztahuje se | Hover mění pouze podtržení navigačního odkazu; nezobrazuje další obsah. |
 
@@ -84,7 +85,7 @@ A a AA. Kritérium 4.1.1 Parsing bylo ve WCAG 2.2 odstraněno.
 | 2.4.1 | Bypass Blocks | A | Splněno | Odkaz „Přejít na obsah“ přeskočí opakovanou navigaci. |
 | 2.4.2 | Page Titled | A | Splněno | Dokument má výstižný český titulek. |
 | 2.4.3 | Focus Order | A | Splněno | Pořadí fokusu odpovídá pořadí odkazů a obsahu v DOM. |
-| 2.4.4 | Link Purpose (In Context) | A | Splněno | Texty odkazů určují cíl nebo účel odkazu. |
+| 2.4.4 | Link Purpose (In Context) | A | Splněno | Odkaz obsahuje název repozitáře a okolní text „Odkaz na github projekt“ určuje jeho účel; kontakt má popisný text. |
 | 2.4.5 | Multiple Ways | AA | Nevztahuje se | Web obsahuje jedinou stránku; více cest k nalezení stránky není třeba. |
 | 2.4.6 | Headings and Labels | AA | Splněno | Stránka má jeden hlavní nadpis a popisné nadpisy sekcí i projektů. |
 | 2.4.7 | Focus Visible | AA | Splněno | Odkazy mají při klávesnicovém fokusu viditelný obrys. |
