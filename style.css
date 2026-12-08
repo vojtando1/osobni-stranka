@@ -264,8 +264,10 @@ table {
 }
 
 caption {
+  padding: 0.65rem;
   margin-block-end: 0.65rem;
   color: #fffdf7;
+  background: var(--green);
   font-weight: 600;
   text-align: left;
 }
@@ -403,6 +405,7 @@ body > footer p {
   #dovednosti,
   #kontakt,
   table,
+  caption,
   th,
   td,
   blockquote {
@@ -431,6 +434,7 @@ body > footer p {
   #dovednosti,
   #kontakt,
   table,
+  caption,
   th,
   td,
   blockquote {
@@ -503,6 +507,7 @@ body > footer p {
   #dovednosti,
   #kontakt,
   table,
+  caption,
   th,
   td,
   blockquote {
@@ -524,6 +529,11 @@ body > footer p {
   }
 
   thead th {
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  caption {
     color: CanvasText;
     background: Canvas;
   }

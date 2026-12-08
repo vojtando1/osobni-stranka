@@ -2,24 +2,26 @@
 
 Posouzení se týká této jednostránkové osobní prezentace. Kritéria níže jsem
 zkontroloval podle HTML/CSS a v integrovaném prohlížeči. Nejde o nezávislou
-certifikaci: v tomto prostředí nebylo možné spustit Lighthouse, rozšíření WAVE,
-čtečku NVDA/VoiceOver ani získat strojově čitelný výsledek W3C Nu Validatoru.
+certifikaci: Lighthouse poskytl výsledek pro nasazenou stránku, ale WAVE report
+se nedočetl a W3C Nu Validator neposkytl výsledek. Čtečka NVDA/VoiceOver nebyla
+spuštěna.
 
 ## Výsledky kontrol
 
-| Kontrola | Před opravami | Po opravách |
+| Kontrola | Před opravami | Aktuální výsledek |
 | --- | --- | --- |
-| Ruční kontrola pěti zaznamenaných nálezů | 5 nálezů: nedostatečný kontrast odkazů a textů, prázdné projektové články a zástupný popisek tabulky | 0 z těchto 5 nálezů: obsah i popisek jsou doplněné; opravené kontrasty splňují WCAG AA (motto 5,01:1, text dovedností v tmavém režimu 10,10:1) |
-| Lighthouse (Accessibility) | Nespouštěno: nástroj není k dispozici | Nespouštěno |
-| WAVE (Errors a Contrast Errors) | Nespouštěno: rozšíření není k dispozici | Nespouštěno |
-| W3C Nu Validator | Bez výsledku: požadavek vrátil HTML místo výsledku JSON | Bez výsledku |
+| Lighthouse (Accessibility) | Není zaznamenán | 95/100 na nasazené stránce při mobilním auditu 8. 12. 2026; audit označil nedostatečný kontrast. Po lokální opravě popisku tabulky zatím nebyl audit znovu spuštěn. [Zpráva PageSpeed Insights](https://pagespeed.web.dev/analysis/https-vojtando1-github-io-osobni-stranka/aa6y899svt0z99qvhv1pc4?form_factor=mobile) |
+| WAVE (Errors a Contrast Errors) | Není zaznamenán | Stránka WAVE se otevřela, ale souhrn zůstal ve stavu načítání a místo počtů zobrazoval „?“; výsledek proto nelze poctivě vyhodnotit. [Otevřít WAVE report](https://wave.webaim.org/report#/https://vojtando1.github.io/osobni-stranka/) |
+| W3C Nu Validator | Bez strojově čitelného výsledku | W3C Nu Validator v tomto běhu vrátil 403 a alternativní validator.nu 502; vzdálenou validaci se nepodařilo dokončit. HTML bylo zkontrolováno ručně, ale to nenahrazuje výsledek validátoru. |
 | Klávesnice | Tab prochází přeskočovací odkaz, navigaci a odkazy v obsahu; fokus je viditelný | Stejný průchod po opravách, bez pasti fokusu |
 | Reflow a textové rozestupy | Při šířce 320 CSS px bez vodorovného přetékání | Po aplikaci rozestupů WCAG bez přetékání a ořezu |
 
 Průchod klávesnicí a změny velikosti/rozestupů byly ověřeny v prohlížeči.
 NVDA/VoiceOver nebyly spuštěny; odečet úvodu a tabulky proto čeká na ruční
 ověření čtečkou obrazovky. Šířka 320 CSS px ověřuje reflow odpovídající 400 %
-zvětšení při výchozí šířce 1280 CSS px.
+zvětšení při výchozí šířce 1280 CSS px. Lighthouse byl spuštěn a WAVE report
+otevřen pro nasazenou adresu; její obsah nemusí odpovídat právě upravovaným
+lokálním souborům. Výsledky po nasazení oprav je potřeba znovu ověřit.
 
 ## Nálezy a opravy
 
@@ -28,6 +30,7 @@ zvětšení při výchozí šířce 1280 CSS px.
 | Barva odkazů měla nedostatečný kontrast vůči světlému pozadí | Kontrola barev v historii CSS | `24bf46f` – tmavší barva odkazu | 1.4.3 |
 | Dva projektové články obsahovaly prázdné nadpisy a popisy | Kontrola osnovy nadpisů a obsahu HTML | `66f79e5` – prázdné články nahradil skutečný obsah | 2.4.6 |
 | Popisek tabulky byl pouze zástupný text | Kontrola přístupného názvu tabulky | `a1ced29` – doplněn popisný popisek | 1.3.1 |
+| Lighthouse na nasazené stránce hlásil problém s kontrastem | Mobilní report PageSpeed Insights; v lokálním náhledu byl ověřen kontrast popisku tabulky | Lokálně přidáno explicitní tmavé pozadí popisku; naměřený kontrast textu je nyní 11,54:1. Lighthouse po této změně zatím nebyl znovu spuštěn. | 1.4.3 |
 | Text motta měl kontrast 3,83:1 | Výpočet kontrastu textu a pozadí | `710e9f2` – odstín `--muted` změněn; motto nyní 5,01:1 | 1.4.3 |
 | Nadpis a popisek dovedností měly v tmavém režimu kontrast 1,31:1 | Emulace tmavého barevného schématu a výpočet kontrastu | `73de97f` – text v sekci přepnut na světlou barvu; nyní 10,10:1 | 1.4.3 |
 
