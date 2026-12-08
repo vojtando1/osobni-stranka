@@ -17,7 +17,9 @@
   --card-solid: #e5dac7;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -57,7 +59,9 @@ a:focus-visible {
   transform: translateY(-200%);
 }
 
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus {
+  transform: translateY(0);
+}
 
 .site-header {
   padding: 2rem max(1.25rem, calc((100% - 74rem) / 2)) 2.5rem;
@@ -103,9 +107,13 @@ a:focus-visible {
   transition: color 160ms ease, border-color 160ms ease;
 }
 
-.site-header nav a:hover { border-color: #b6c4a8; }
+.site-header nav a:hover {
+  border-color: #b6c4a8;
+}
 
-.site-header nav a:focus-visible { outline-color: #fffdf7; }
+.site-header nav a:focus-visible {
+  outline-color: #fffdf7;
+}
 
 main {
   display: flex;
@@ -233,14 +241,19 @@ blockquote footer {
   background: var(--lake);
 }
 
-.project-card p { margin-block-end: 0.4rem; }
+.project-card p {
+  margin-block-end: 0.4rem;
+}
 
 #dovednosti {
   background: var(--green);
   color: #fffdf7;
 }
 
-#dovednosti > h2::before { color: #d7cbb7; content: "03 /"; }
+#dovednosti > h2::before {
+  color: #d7cbb7;
+  content: "03 /";
+}
 
 table {
   width: 100%;
@@ -275,9 +288,13 @@ thead th {
   border-block-start: 0.35rem solid var(--brown);
 }
 
-#kontakt > h2::before { content: "04 /"; }
+#kontakt > h2::before {
+  content: "04 /";
+}
 
-address { font-style: normal; }
+address {
+  font-style: normal;
+}
 
 body > footer {
   padding: 1.25rem 1rem;
@@ -292,7 +309,9 @@ body > footer p {
 }
 
 @media (min-width: 36em) {
-  .site-header { padding-inline: max(1.5rem, calc((100% - 44rem) / 2)); }
+  .site-header {
+    padding-inline: max(1.5rem, calc((100% - 44rem) / 2));
+  }
 
   .site-header nav ul {
     flex-direction: row;
@@ -306,7 +325,9 @@ body > footer p {
 }
 
 @media (min-width: 52em) {
-  .site-header { padding-inline: max(2rem, calc((100% - 56rem) / 2)); }
+  .site-header {
+    padding-inline: max(2rem, calc((100% - 56rem) / 2));
+  }
 
   main {
     width: min(52rem, calc(100% - 4rem));
@@ -320,7 +341,9 @@ body > footer p {
 }
 
 @media (min-width: 72em) {
-  .site-header { padding-inline: max(2rem, calc((100% - 64rem) / 2)); }
+  .site-header {
+    padding-inline: max(2rem, calc((100% - 64rem) / 2));
+  }
 
   main {
     width: min(58rem, calc(100% - 4rem));
@@ -351,17 +374,17 @@ body > footer p {
 
 @media (prefers-contrast: more) {
   :root {
-    --lake: #fff;
-    --paper: #fff;
-    --ink: #000;
-    --muted: #000;
+    --lake: #ffffff;
+    --paper: #ffffff;
+    --ink: #000000;
+    --muted: #000000;
     --link: #00008b;
-    --brown: #000;
-    --green: #000;
-    --line: #000;
-    --focus: #000;
-    --card-fill: #fff;
-    --card-solid: #fff;
+    --brown: #000000;
+    --green: #000000;
+    --line: #000000;
+    --focus: #000000;
+    --card-fill: #ffffff;
+    --card-solid: #ffffff;
   }
 
   *,
@@ -383,24 +406,24 @@ body > footer p {
   th,
   td,
   blockquote {
-    border: 0.15rem solid #000;
+    border: 0.15rem solid #000000;
     box-shadow: none;
   }
 }
 
 @media (prefers-color-scheme: dark) and (prefers-contrast: more) {
   :root {
-    --lake: #000;
-    --paper: #000;
-    --ink: #fff;
-    --muted: #fff;
-    --link: #ff0;
-    --brown: #000;
-    --green: #000;
-    --line: #fff;
-    --focus: #ff0;
-    --card-fill: #000;
-    --card-solid: #000;
+    --lake: #000000;
+    --paper: #000000;
+    --ink: #ffffff;
+    --muted: #ffffff;
+    --link: #ffff00;
+    --brown: #000000;
+    --green: #000000;
+    --line: #ffffff;
+    --focus: #ffff00;
+    --card-fill: #000000;
+    --card-solid: #000000;
   }
 
   .card,
@@ -411,13 +434,13 @@ body > footer p {
   th,
   td,
   blockquote {
-    border-color: #fff;
+    border-color: #ffffff;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .card {
-    background-color: var(--card-solid);
+    background: var(--card-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -438,26 +461,44 @@ body > footer p {
     background: Canvas;
   }
 
-  .site-header,
-  body > footer {
-    color: Canvas;
-    background: CanvasText;
+  .site-header {
+    color: CanvasText;
+    background: Canvas;
+    border-block-end: 0.2rem solid CanvasText;
   }
 
+  .site-header h1,
   .site-header > p {
-    color: Canvas;
+    color: CanvasText;
+    background: transparent;
   }
 
-  .site-header nav a,
+  .site-header nav a {
+    color: LinkText;
+    background: transparent;
+  }
+
+  .site-header nav a:hover {
+    border-color: LinkText;
+  }
+
+  .site-header nav a:focus-visible {
+    outline: 0.15rem solid Highlight;
+    outline-offset: 0.2rem;
+  }
+
+  body > footer {
+    color: CanvasText;
+    background: Canvas;
+    border-block-start: 0.15rem solid CanvasText;
+  }
+
   a {
     color: LinkText;
   }
 
-  .site-header nav a {
-    color: Canvas;
-  }
-
   .card,
+  .project-card,
   #projekty,
   #dovednosti,
   #kontakt,
@@ -467,11 +508,10 @@ body > footer p {
   blockquote {
     color: CanvasText;
     background: Canvas;
-    border: 1px solid CanvasText;
+    border: 0.1rem solid CanvasText;
     box-shadow: none;
   }
 
-  .project-card,
   #projekty > h2,
   #projekty > h2::before,
   #dovednosti > h2::before,
@@ -480,12 +520,12 @@ body > footer p {
   }
 
   .project-card img {
-    border: 1px solid CanvasText;
+    border: 0.1rem solid CanvasText;
   }
 
   thead th {
-    color: Canvas;
-    background: CanvasText;
+    color: CanvasText;
+    background: Canvas;
   }
 
   a:focus-visible {

@@ -9,6 +9,7 @@ certifikaci: v tomto prostředí nebylo možné spustit Lighthouse, rozšířen�
 
 | Kontrola | Před opravami | Po opravách |
 | --- | --- | --- |
+| Ruční kontrola pěti zaznamenaných nálezů | 5 nálezů: nedostatečný kontrast odkazů a textů, prázdné projektové články a zástupný popisek tabulky | 0 z těchto 5 nálezů: obsah i popisek jsou doplněné; opravené kontrasty splňují WCAG AA (motto 5,01:1, text dovedností v tmavém režimu 10,10:1) |
 | Lighthouse (Accessibility) | Nespouštěno: nástroj není k dispozici | Nespouštěno |
 | WAVE (Errors a Contrast Errors) | Nespouštěno: rozšíření není k dispozici | Nespouštěno |
 | W3C Nu Validator | Bez výsledku: požadavek vrátil HTML místo výsledku JSON | Bez výsledku |
